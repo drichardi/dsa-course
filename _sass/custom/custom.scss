@@ -188,6 +188,22 @@ figure.figure.figure-plain img {
   font-weight: 600;
 }
 
+// The image credits page, generated from the credits register.
+.credits-table {
+  td {
+    vertical-align: top;
+  }
+
+  code {
+    white-space: nowrap;
+  }
+}
+
+.credits-note {
+  font-size: 0.8rem;
+  color: $dsa-muted;
+}
+
 // Table captions go above the table, as in print.
 .table-caption {
   font-size: 0.82rem;

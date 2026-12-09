@@ -1,4 +1,4 @@
-# Data Structures and Algorithms: course website
+# Course website for Data Structures and Algorithms
 
 Source of the course website for Data Structures and Algorithms at Punahou
 School, published at <https://drichardi.github.io/dsa-course/>.

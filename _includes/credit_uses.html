@@ -1,0 +1,23 @@
+{%- comment -%}
+  The pages that use an image, as links, for the image credits page.
+
+    {% include credit_uses.html file="unit2/ll_add_first.svg" pages=all_pages %}
+
+  file   The image's path under assets/figures/, as in the credits register.
+  pages  Every page and document of the site (site.pages | concat: site.documents).
+
+  A page uses the image if its source names the file.
+{%- endcomment -%}
+{%- assign uses = "" -%}
+{%- for p in include.pages -%}
+  {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+  {%- if p.content contains include.file -%}
+    {%- capture link -%}<a href="{{ p.url | relative_url }}">{{ p.title | default: p.url }}</a>{%- endcapture -%}
+    {%- if uses == "" -%}
+      {%- assign uses = link -%}
+    {%- else -%}
+      {%- assign uses = uses | append: "<br>" | append: link -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if uses == "" -%}<span class="credits-note">Not used on any page</span>{%- else -%}{{ uses }}{%- endif -%}

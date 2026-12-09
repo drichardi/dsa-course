@@ -21,8 +21,8 @@ bundle exec jekyll serve
 
 Then open <http://localhost:4000>.
 
-## Licence
+## License
 
 See [LICENSE.md](LICENSE.md). In short: text and original figures are
-licensed under CC BY-NC-SA 4.0, code under the MIT licence, and images from
-other sources keep their own licences.
+licensed under CC BY-NC-SA 4.0, code under the MIT license, and images from
+other sources keep their own licenses.

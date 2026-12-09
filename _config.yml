@@ -110,7 +110,7 @@ defaults:
     values:
       layout: announcement
 
-# The theme's Sass uses @import and older colour functions, which current Dart
+# The theme's Sass uses @import and older color functions, which current Dart
 # Sass reports as deprecated. They still compile; the warnings are silenced.
 sass:
   quiet_deps: true

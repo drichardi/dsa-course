@@ -6,4 +6,4 @@ permalink: /credits/
 
 # Image credits
 
-{% include in_preparation.html note="It will list every image on the site with its author, its source and its licence, generated from the credits register." %}
+{% include in_preparation.html note="It will list every image on the site with its author, its source and its license, generated from the credits register." %}

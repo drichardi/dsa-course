@@ -39,7 +39,7 @@
     {%- if fig_credit.source -%}, via
       {% if fig_credit.source_url %}<a href="{{ fig_credit.source_url }}">{{ fig_credit.source }}</a>{% else %}{{ fig_credit.source }}{% endif %}
     {%- endif -%},
-    {% if fig_credit.licence_url %}<a href="{{ fig_credit.licence_url }}">{{ fig_credit.licence }}</a>{% else %}{{ fig_credit.licence }}{% endif %}
+    {% if fig_credit.license_url %}<a href="{{ fig_credit.license_url }}">{{ fig_credit.license }}</a>{% else %}{{ fig_credit.license }}{% endif %}
     {%- if fig_credit.changes -%}, {{ fig_credit.changes }}{%- endif -%}.
   {%- endif -%}
 {%- endcapture -%}

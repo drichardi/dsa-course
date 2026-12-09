@@ -1,9 +1,9 @@
-// Course colour scheme. Loaded after the theme's light scheme, so only the
+// Course color scheme. Loaded after the theme's light scheme, so only the
 // values that differ are set here.
 //
-// Navy is the structural colour (headings, rules, the objectives box).
+// Navy is the structural color (headings, rules, the objectives box).
 // Brick red is kept for links, so that a link is never mistaken for a heading.
-// Every text colour has a contrast ratio of at least 7:1 on white.
+// Every text color has a contrast ratio of at least 7:1 on white.
 // The palette itself is defined in _sass/custom/setup.scss, so that the
 // theme's other stylesheets, which do not load this scheme, still compile.
 

@@ -12,8 +12,8 @@
 #                author's name as the source gives it.
 #   source       Where it came from, such as Wikimedia Commons.
 #   source_url   The file's own page at the source.
-#   licence      Short name, such as CC BY-SA 4.0 or CC0.
-#   licence_url  Link to the licence deed.
+#   license      Short name, such as CC BY-SA 4.0 or CC0.
+#   license_url  Link to the license deed.
 #   changes      What we changed, such as "cropped" or "resized". Optional.
 #
 # Example of a third-party image:
@@ -24,8 +24,8 @@
 #   author: Toteemipaalu
 #   source: Wikimedia Commons
 #   source_url: https://commons.wikimedia.org/wiki/File:Matopeli.jpg
-#   licence: CC BY-SA 4.0
-#   licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+#   license: CC BY-SA 4.0
+#   license_url: https://creativecommons.org/licenses/by-sa/4.0/
 #   changes: resized
 #
 # Example of a course diagram:

@@ -1,0 +1,49 @@
+{%- comment -%}
+  A numbered figure with its caption and credit line.
+
+    {% include figure.html
+       file="unit2/ll_add_first.svg"
+       number="2.3"
+       alt="Four nodes holding 7, 4, 8 and 15, each with an arrow to the next."
+       caption="A singly linked list with four nodes, after `add_first(7)`."
+       width="480" %}
+
+  file     Path under assets/figures/. Required.
+  number   The figure number, such as 2.3. Required on chapter pages, where
+           every figure is numbered and referred to in the text. Leave it
+           out for a figure that the text does not refer to, such as one on
+           a unit home page.
+  alt      Alt text: what the image shows, for a reader who cannot see it.
+           Required. Use alt="" only for an image that is pure decoration.
+  caption  One or more sentences, ending with a full stop. Markdown is
+           allowed. Required.
+  width    Display width in pixels. Optional; the image never grows wider
+           than the text column.
+  plain    "true" to draw the image without a border. Optional.
+
+  The credit line comes from the credits register, _data/credits.yml, under
+  the same file path. A figure whose file has no register entry is shown with
+  a visible warning, and check_images.py fails the build.
+{%- endcomment -%}
+{%- assign fig_src = "/assets/figures/" | append: include.file | relative_url -%}
+{%- assign fig_credit = site.data.credits[include.file] -%}
+{%- capture fig_credit_text -%}
+  {%- if fig_credit == nil -%}
+    <span class="credit-missing">No entry in the credits register for {{ include.file }}.</span>
+  {%- elsif fig_credit.author == "course" -%}
+    {{ fig_credit.kind | default: "Diagram" }} by the course authors,
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+    {%- if fig_credit.changes -%}, {{ fig_credit.changes }}{%- endif -%}.
+  {%- else -%}
+    {{ fig_credit.kind | default: "Image" }} by {{ fig_credit.author }}
+    {%- if fig_credit.source -%}, via
+      {% if fig_credit.source_url %}<a href="{{ fig_credit.source_url }}">{{ fig_credit.source }}</a>{% else %}{{ fig_credit.source }}{% endif %}
+    {%- endif -%},
+    {% if fig_credit.licence_url %}<a href="{{ fig_credit.licence_url }}">{{ fig_credit.licence }}</a>{% else %}{{ fig_credit.licence }}{% endif %}
+    {%- if fig_credit.changes -%}, {{ fig_credit.changes }}{%- endif -%}.
+  {%- endif -%}
+{%- endcapture -%}
+<figure class="figure{% if include.plain == 'true' %} figure-plain{% endif %}"{% if include.number %} id="figure-{{ include.number | replace: '.', '-' | downcase }}"{% endif %}>
+  <img src="{{ fig_src }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width }}"{% endif %} loading="lazy">
+  <figcaption>{% if include.number %}<span class="figure-number">Figure {{ include.number }}.</span> {% endif %}{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }} {{ fig_credit_text | strip_newlines | normalize_whitespace }}</figcaption>
+</figure>

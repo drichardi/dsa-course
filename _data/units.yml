@@ -1,0 +1,69 @@
+# One entry per unit. Page layouts, the home page and the schedule read the
+# unit titles from here, so a title is changed in one place.
+#
+# classes: the class labels the unit covers, from the class calendar.
+# feature: what the unit adds to the course game.
+
+- number: "0"
+  title: Hello XR
+  nav_title: "Unit 0. Hello XR"
+  url: /unit0/
+  classes: 1.1 to 2.1
+  structures: The Godot editor, GDScript, scenes and nodes
+  feature: The table, one piece that can be grabbed and moved, and a seeded random generator.
+
+- number: "1"
+  title: Arrays and grids
+  nav_title: "Unit 1. Arrays and grids"
+  url: /unit1/
+  classes: 2.2 to 3.3
+  structures: Fixed arrays, dynamic arrays, two-dimensional grids
+  feature: The map. Walls and floors are stored in a grid, and movement is blocked by walls.
+
+- number: "2"
+  title: Linear structures
+  nav_title: "Unit 2. Linear structures"
+  url: /unit2/
+  classes: 4.1 to 6.1
+  structures: Linked lists, stacks, queues, deques
+  feature: A line of followers behind the player, undo, menus over gameplay, turn order and a combat log.
+
+- number: "3"
+  title: Recursion, search and sort
+  nav_title: "Unit 3. Recursion, search and sort"
+  url: /unit3/
+  classes: 6.2 to 7.2
+  structures: Recursion, binary search, insertion sort, merge sort
+  feature: Fog of war, reachability by flood fill, weighted loot rolls, and drawing order.
+
+- number: "4"
+  title: Hashing
+  nav_title: "Unit 4. Hashing"
+  url: /unit4/
+  classes: 8.1 to 9.1
+  structures: Hash functions, hash maps
+  feature: An item database, inventory stacks, lookups by tile, and saving and loading a game.
+
+- number: "5"
+  title: Trees and heaps
+  nav_title: "Unit 5. Trees and heaps"
+  url: /unit5/
+  classes: 9.2 to 10.2
+  structures: Binary search trees, heaps
+  feature: Turn order by speed, dungeon generation by splitting rooms, and decision trees for monsters.
+
+- number: "6"
+  title: Graphs
+  nav_title: "Unit 6. Graphs"
+  url: /unit6/
+  classes: 10.3 to 12.1
+  structures: Graphs, breadth-first search, Dijkstra's algorithm
+  feature: Checking that every room can be reached, and monster pathfinding with terrain costs.
+
+- number: "7"
+  title: Final project
+  nav_title: "Unit 7. Final project"
+  url: /unit7/
+  classes: 12.2 to 14.1
+  structures: The student's choice
+  feature: Features each student proposes and builds, then shows at the course showcase.

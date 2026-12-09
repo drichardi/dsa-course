@@ -1,0 +1,94 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout for every page in a unit: the unit home, chapter pages, the build
+  guide, the assignment and the practice set. Front matter:
+
+    unit        The unit number as a string ("2"), matched against
+                _data/units.yml. Required.
+    kind        unit, chapter, guide, assignment or practice. Required.
+    title       The page title, shown in the navigation and as the heading.
+    objectives  A list of learning objectives, each a sentence that starts
+                with an assessable verb. Markdown is allowed.
+    objectives_intro  Overrides the sentence that introduces the objectives.
+
+  The layout prints the unit line, the title and the objectives, then the
+  page's own text, then links to the previous and next pages of the unit in
+  navigation order.
+{%- endcomment -%}
+{%- assign unit = site.data.units | where: "number", page.unit | first -%}
+{%- case page.kind -%}
+  {%- when "chapter" -%}
+    {%- assign kind_label = "Chapter" -%}
+    {%- assign default_intro = "After studying this section, you should be able to:" -%}
+  {%- when "guide" -%}
+    {%- assign kind_label = "Build guide" -%}
+    {%- assign default_intro = "By the end of this guide, you will have:" -%}
+  {%- when "assignment" -%}
+    {%- assign kind_label = "Assignment" -%}
+    {%- assign default_intro = "In this assignment, you will:" -%}
+  {%- when "practice" -%}
+    {%- assign kind_label = "Practice" -%}
+    {%- assign default_intro = "After working through these exercises, you should be able to:" -%}
+  {%- else -%}
+    {%- assign kind_label = nil -%}
+    {%- assign default_intro = "After this unit, you should be able to:" -%}
+{%- endcase -%}
+
+{%- if unit -%}
+<p class="kicker">
+  {%- case page.kind -%}
+    {%- when "unit" -%}Unit {{ unit.number }}, classes {{ unit.classes }}
+    {%- when "chapter" -%}Chapter {{ unit.number }}. {{ unit.title }}
+    {%- else -%}Unit {{ unit.number }}{% if kind_label %}, {{ kind_label | downcase }}{% endif %}
+  {%- endcase -%}
+</p>
+{%- endif %}
+<h1 id="{{ page.title | slugify }}">{{ page.title }}</h1>
+
+{% if page.objectives -%}
+<div class="objectives">
+  <h2 id="learning-objectives">Learning objectives</h2>
+  <p>{{ page.objectives_intro | default: default_intro }}</p>
+  <ol>
+    {%- for objective in page.objectives %}
+    <li>{{ objective | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {%- endfor %}
+  </ol>
+</div>
+{%- endif %}
+
+{{ content }}
+
+{%- assign collection_docs = site[page.collection] -%}
+{%- assign prev_page = nil -%}
+{%- assign next_page = nil -%}
+{%- if page.parent -%}
+  {%- assign siblings = collection_docs | where: "parent", page.parent | sort: "nav_order" -%}
+  {%- assign prev_page = collection_docs | where: "title", page.parent | first -%}
+  {%- assign found = false -%}
+  {%- for sibling in siblings -%}
+    {%- if found -%}
+      {%- assign next_page = sibling -%}
+      {%- break -%}
+    {%- endif -%}
+    {%- if sibling.url == page.url -%}
+      {%- assign found = true -%}
+    {%- else -%}
+      {%- assign prev_page = sibling -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign next_page = collection_docs | where: "parent", page.title | sort: "nav_order" | first -%}
+{%- endif -%}
+{%- if prev_page or next_page %}
+<nav class="page-nav" aria-label="Previous and next pages">
+  {%- if prev_page %}
+  <a class="page-nav-prev" href="{{ prev_page.url | relative_url }}"><span class="page-nav-label">Previous</span>{{ prev_page.title }}</a>
+  {%- endif -%}
+  {%- if next_page %}
+  <a class="page-nav-next" href="{{ next_page.url | relative_url }}"><span class="page-nav-label">Next</span>{{ next_page.title }}</a>
+  {%- endif %}
+</nav>
+{%- endif %}

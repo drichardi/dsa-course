@@ -1,0 +1,25 @@
+// Typography for the whole site. Loaded before the colour schemes.
+//
+// The interface (navigation, headings, captions, tables) uses the system sans
+// serif. Prose in the main column uses a book serif; see custom.scss.
+
+$body-font-family: system-ui, -apple-system, "Segoe UI", roboto,
+  "Helvetica Neue", arial, sans-serif;
+$dsa-serif: "Iowan Old Style", "Palatino Linotype", palatino, "Book Antiqua",
+  georgia, serif;
+$mono-font-family: "Cascadia Mono", "SFMono-Regular", menlo, consolas,
+  monospace;
+$content-line-height: 1.65;
+
+// Course palette, used by color_schemes/dsa.scss and custom.scss.
+$dsa-navy: #1d2b45;
+$dsa-navy-lt: #eef1f6;
+$dsa-brick: #8c2f1b;
+$dsa-ink: #1f2430;
+$dsa-muted: #4a5468;
+$dsa-rule: #d8dce4;
+$dsa-paper: #f7f6f2;
+
+// A taller header than the theme's, so that the course title can take two
+// lines above the school's name.
+$header-height: 4.75rem;

@@ -1,0 +1,339 @@
+// Just the Class dependencies
+@import 'card';
+
+// Just the Class styles
+@import 'announcement';
+@import 'module';
+@import 'schedule';
+@import 'staffer';
+
+// Overrides
+code {
+  font-size: 14px;
+  padding: 0.2em 0.4em;
+  border: none;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+details {
+  @extend .mb-4;
+}
+
+
+.main-content {
+  dl {
+    display: block;
+    grid-template-columns: none;
+  }
+
+  dt {
+    font-weight: bold;
+    text-align: start;
+
+    &::after {
+      content: normal;
+    }
+  }
+
+  dd {
+    + dt {
+      margin-top: 1em;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Course house style: the look of a printed textbook.
+// Colours are set in _sass/color_schemes/dsa.scss, fonts in setup.scss.
+// ---------------------------------------------------------------------------
+
+// Prose in the main column is set in a book serif, at a comfortable measure.
+.main-content {
+  font-family: $dsa-serif;
+  font-size: 1.0625rem;
+  color: $dsa-ink;
+
+  p, li, dd, blockquote {
+    max-width: 42rem;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  table, figcaption, .table-caption, .kicker, .page-nav,
+  .objectives, details > summary, .callout-title {
+    font-family: $body-font-family;
+  }
+
+  h1 {
+    font-weight: 600;
+    border-bottom: 2px solid $dsa-navy;
+    padding-bottom: 0.3em;
+    margin-bottom: 0.8em;
+  }
+
+  h2 {
+    font-weight: 600;
+    margin-top: 1.9em;
+  }
+
+  h3, h4 {
+    font-weight: 600;
+  }
+
+  // The theme sets h4 in small capitals; a textbook keeps it as a heading.
+  h4 {
+    text-transform: none;
+    font-size: 1rem !important;
+    letter-spacing: 0;
+  }
+
+  // Inline code sits slightly smaller than serif text.
+  :not(pre) > code {
+    font-size: 0.85em;
+  }
+
+  // Code blocks, with or without line numbers, share one look: a light rule
+  // round the block and code at a readable size.
+  pre code {
+    padding: 0;
+  }
+
+  div.highlighter-rouge div.highlight,
+  figure.highlight > pre {
+    border: 1px solid $dsa-rule;
+    border-radius: $border-radius;
+    padding: 0.75rem 1rem;
+    max-width: 42rem;
+  }
+
+  div.highlighter-rouge pre.highlight,
+  figure.highlight pre,
+  .highlight .table-wrapper td,
+  .highlight .table-wrapper pre {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  // The theme sets line-numbered code with !important; match it.
+  .highlight .table-wrapper td,
+  .highlight .table-wrapper pre {
+    font-size: 0.875rem !important;
+  }
+
+  .highlight .table-wrapper {
+    padding: 0;
+    margin: 0;
+  }
+
+  .highlight td.gl {
+    padding-left: 0;
+    padding-right: 1rem;
+    color: $dsa-muted;
+    user-select: none;
+  }
+
+  // Ordered lists keep plain numbers, as in print.
+  ol > li::before {
+    font-family: $body-font-family;
+  }
+}
+
+// The line above the page title: unit and kind of page.
+.kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $dsa-muted;
+  margin: 0 0 0.25rem;
+
+  a {
+    color: inherit;
+  }
+}
+
+// Figures, captions and credits.
+figure.figure {
+  margin: 1.8em 0;
+  max-width: 42rem;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid $dsa-rule;
+    background: $white;
+  }
+
+  figcaption {
+    margin-top: 0.5em;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: $dsa-muted;
+  }
+
+  .figure-number {
+    font-weight: 600;
+    color: $dsa-ink;
+  }
+}
+
+figure.figure.figure-plain img {
+  border: none;
+}
+
+.credit-missing {
+  color: #b00020;
+  font-weight: 600;
+}
+
+// Table captions go above the table, as in print.
+.table-caption {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: $dsa-muted;
+  margin-bottom: 0.25em !important;
+
+  strong {
+    color: $dsa-ink;
+  }
+}
+
+table {
+  font-size: 0.9rem;
+}
+
+// Learning objectives, at the head of every chapter page and guide.
+.objectives {
+  border-left: 4px solid $dsa-navy;
+  background: $dsa-navy-lt;
+  padding: 0.6rem 1.2rem 0.4rem;
+  margin: 0 0 2rem;
+  max-width: 42rem;
+  font-size: 0.95rem;
+
+  h2 {
+    font-size: 1rem !important;
+    margin: 0.3em 0 0.4em;
+  }
+
+  p {
+    margin: 0.2em 0;
+  }
+}
+
+// Answers to check-your-understanding questions, and solutions.
+details {
+  max-width: 42rem;
+  border-top: 1px solid $dsa-rule;
+  border-bottom: 1px solid $dsa-rule;
+  padding: 0.4rem 0;
+
+  > summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: $dsa-brick;
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.5rem;
+  }
+
+  + details {
+    margin-top: -1.1rem;
+    border-top: none;
+  }
+}
+
+// Previous and next links at the foot of unit pages.
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid $dsa-rule;
+  font-size: 0.9rem;
+
+  a {
+    display: block;
+    max-width: 48%;
+  }
+
+  .page-nav-next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .page-nav-label {
+    display: block;
+    font-size: 0.75rem;
+    color: $dsa-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+// Notice on pages that are not yet written.
+.in-preparation {
+  color: $dsa-muted;
+  font-style: italic;
+}
+
+// Unit list on the home page.
+.unit-list {
+  max-width: 42rem;
+
+  dt {
+    font-family: $body-font-family;
+  }
+}
+
+// Site title in the sidebar: course title over the school's name.
+.site-title {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.site-title-course {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $dsa-navy;
+}
+
+// Navigation links in the sidebar are set in ink; the current page in brick.
+.site-nav .nav-list .nav-list-item .nav-list-link {
+  color: $dsa-ink;
+
+  &.active {
+    color: $dsa-brick;
+    font-weight: 600;
+  }
+}
+
+.site-nav .nav-category {
+  color: $dsa-muted;
+}
+
+.site-title-school {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: $dsa-muted;
+  margin-top: 0.15rem;
+}
+
+// Footer: licence and credits.
+.site-footer-licence {
+  font-size: 0.75rem;
+  color: $dsa-muted;
+  max-width: 42rem;
+  line-height: 1.5;
+}
+
+pre, code {
+  tab-size: 4;
+  -moz-tab-size: 4;
+}

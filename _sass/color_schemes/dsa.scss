@@ -1,0 +1,19 @@
+// Course colour scheme. Loaded after the theme's light scheme, so only the
+// values that differ are set here.
+//
+// Navy is the structural colour (headings, rules, the objectives box).
+// Brick red is kept for links, so that a link is never mistaken for a heading.
+// Every text colour has a contrast ratio of at least 7:1 on white.
+// The palette itself is defined in _sass/custom/setup.scss, so that the
+// theme's other stylesheets, which do not load this scheme, still compile.
+
+$body-background-color: $white;
+$body-heading-color: $dsa-navy;
+$body-text-color: $dsa-ink;
+$link-color: $dsa-brick;
+$nav-child-link-color: $dsa-muted;
+$sidebar-color: $dsa-paper;
+$btn-primary-color: $dsa-navy;
+$border-color: $dsa-rule;
+$feedback-color: darken($dsa-paper, 3%);
+$search-result-preview-color: $dsa-muted;

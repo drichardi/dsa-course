@@ -1,0 +1,136 @@
+# Site configuration for the course website.
+#
+# Restart `jekyll serve` after changing this file; it is not reloaded
+# automatically. The published site is built by .github/workflows/pages.yml,
+# which sets baseurl to the repository's Pages path.
+
+title: Data Structures and Algorithms
+description: >-
+  A one-semester course in data structures and algorithms at Punahou School,
+  taught through a game that each student builds in Godot.
+school: Punahou School
+teacher: Mr. Richardi
+copyright_holder: Daniel Richardi
+copyright_year: 2026
+lang: en-US
+baseurl: ""
+url: "https://drichardi.github.io"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - tools
+  - README.md
+  - LICENSE.md
+
+# Theme
+theme: just-the-docs
+color_scheme: dsa
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 2
+  preview_words_before: 5
+  preview_words_after: 10
+  tokenizer_separator: /[\s/]+/
+  rel_url: true
+  button: false
+search_placeholder: Search this site
+heading_anchors: true
+permalink: pretty
+back_to_top: true
+back_to_top_text: Back to top
+aux_links: {}
+nav_external_links: []
+
+# Navigation. Pages at the top level form the first group; each collection
+# below forms a further group with its own heading.
+just_the_docs:
+  collections:
+    units:
+      name: Units
+      nav_fold: false
+    reference:
+      name: Reference
+      nav_fold: false
+
+# Callout boxes, written as {: .history } or {: .note } before a paragraph.
+callouts_level: quiet
+callouts:
+  history:
+    title: Historical note
+    color: grey-lt
+  note:
+    title: Note
+    color: blue
+
+collections:
+  units:
+    output: true
+  reference:
+    output: true
+  staffers:
+  modules:
+  schedules:
+  announcements:
+
+defaults:
+  - scope:
+      path: ""
+      type: units
+    values:
+      layout: lesson
+  - scope:
+      path: ""
+      type: reference
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: staffers
+    values:
+      layout: staffer
+      height: 300
+      subpath: "/assets/images/"
+      width: 300
+  - scope:
+      path: ""
+      type: modules
+    values:
+      layout: module
+  - scope:
+      path: ""
+      type: schedules
+    values:
+      layout: schedule
+  - scope:
+      path: ""
+      type: announcements
+    values:
+      layout: announcement
+
+# The theme's Sass uses @import and older colour functions, which current Dart
+# Sass reports as deprecated. They still compile; the warnings are silenced.
+sass:
+  quiet_deps: true
+  silence_deprecations: [import, global-builtin, color-functions]
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  startings: []
+  blanklines: false
+  profile: false
+
+liquid:
+  error_mode: strict
+  strict_filters: true

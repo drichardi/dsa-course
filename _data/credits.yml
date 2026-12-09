@@ -1,0 +1,37 @@
+# Credits register: one entry for every image file under assets/figures/.
+# The figure include builds each caption's credit line from this file, and
+# check_images.py fails the build if an image has no entry. The image
+# credits page is generated from it.
+#
+# Key: the path under assets/figures/, as given to the figure include.
+#
+#   kind         Diagram, Photo, Screenshot, Illustration... (default Diagram
+#                for author "course", Image otherwise)
+#   title        What the image is.
+#   author       "course" for our own diagrams and screenshots; otherwise the
+#                author's name as the source gives it.
+#   source       Where it came from, such as Wikimedia Commons.
+#   source_url   The file's own page at the source.
+#   licence      Short name, such as CC BY-SA 4.0 or CC0.
+#   licence_url  Link to the licence deed.
+#   changes      What we changed, such as "cropped" or "resized". Optional.
+#
+# Example of a third-party image:
+#
+# unit2/snake_nokia_3310.jpg:
+#   kind: Photo
+#   title: Snake II on a Nokia 3310
+#   author: Toteemipaalu
+#   source: Wikimedia Commons
+#   source_url: https://commons.wikimedia.org/wiki/File:Matopeli.jpg
+#   licence: CC BY-SA 4.0
+#   licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+#   changes: resized
+#
+# Example of a course diagram:
+#
+# unit2/ll_add_first.svg:
+#   author: course
+#   title: A linked list after add_first(7)
+
+{}
